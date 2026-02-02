@@ -1,0 +1,10 @@
+<odoo>
+    <data>
+        <record id="property_sequence" model="ir.sequence">
+            <field name="name">Property Sec.</field>
+            <field name="code">property_sec</field>
+            <field name="prefix">PRT</field>
+            <field name="padding">5</field>
+        </record>
+    </data>
+</odoo>

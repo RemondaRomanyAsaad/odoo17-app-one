@@ -1,0 +1,7 @@
+<templates xml:space="preserve">
+    <t t-name="app_one.listView">
+        <div class="o_view_controller">
+            <h1>hellooooooo</h1>
+        </div>
+    </t>
+</templates>

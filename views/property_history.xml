@@ -1,0 +1,56 @@
+<odoo>
+    <record id="view_property_history_tree" model="ir.ui.view">
+        <field name="name">property.history.tree</field>
+        <field name="model">property.history</field>
+        <field name="arch" type="xml">
+            <tree class="header_custom" create="1" edit="0" delete="0">
+                <field name="user_id"/>
+                <field name="property_id"/>
+                <field name="old_state"/>
+                <field name="new_state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_property_history_form" model="ir.ui.view">
+        <field name="name">property.history.form</field>
+        <field name="model">property.history</field>
+        <field name="arch" type="xml">
+            <form create="1" edit="0" delete="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="user_id"/>
+                            <field name="property_id"/>
+                        </group>
+                        <group>
+                            <field name="old_state"/>
+                            <field name="new_state"/>
+                            <field name="reason"/>
+]                        </group>
+                    </group>
+                     <notebook>
+                        <page string="BeedRooms">
+                            <field name="line_ids" readonly="1">
+                                <tree >
+                                    <field name="description"/>
+                                    <field name="area"/>
+
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="property_history_action" model="ir.actions.act_window">
+        <field name="name">Property History</field>
+        <field name="res_model">property.history</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_property_history_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_property_history_form')})]"/>
+    </record>
+</odoo>

@@ -1,0 +1,80 @@
+<odoo>
+    <record id="property_report" model="ir.actions.report">
+        <field name="name">Property Report</field>
+        <field name="model">property</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="binding_model_id" ref="model_property"/>
+        <field name="binding_type">report</field>
+        <field name="report_name">app_one.property_report_template</field>
+    </record>
+
+    <template id="property_report_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="text-center" style="border-bottom: 2px solid black; margin-bottom: 20px;">
+                            <h2 style="font-family: 'Playwrite' !important;">Property Report</h2>
+                        </div>
+
+                        <table class="table table-bordered" style="table-layout: fixed;">
+                            <thead>
+                                <tr style="background-color: #EBEDEF;">
+                                    <th colspan="4" class="text-center">General Information</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="font-weight: bold; width: 20%;">Name</td>
+                                    <td style="width: 30%;">
+                                        <span t-field="doc.name"/>
+                                    </td>
+                                    <td style="font-weight: bold; width: 20%;">Postcode</td>
+                                    <td style="width: 30%;">
+                                        <span t-field="doc.postcode"/>
+                                    </td>
+                                </tr>
+                                <tr style="background-color: #EBEDEF;">
+                                    <th colspan="4" class="text-center">Additional Information</th>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: bold;">Owner</td>
+                                    <td>
+                                        <span t-field="doc.owner_id"/>
+                                    </td>
+                                    <td style="font-weight: bold;">Phone</td>
+                                    <td>
+                                        <span t-field="doc.owner_phone"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <br/>
+
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr style="background-color: #EBEDEF;">
+                                    <th class="text-center">Description</th>
+                                    <th class="text-center">Area(m2)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="doc.line_ids" t-as="line">
+                                    <tr>
+                                        <td class="text-center">
+                                            <span t-field="line.description"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <span t-field="line.area"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

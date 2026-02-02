@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_real_estate_root"
+              name="Real Estate"
+              web_icon="app_one,static/description/icon.png"/>
+
+    <menuitem id="menu_property_sub"
+              name="Property"
+              parent="menu_real_estate_root"
+              sequence="10"/>
+
+    <menuitem id="menu_property_action"
+              name="Properties"
+              parent="menu_property_sub"
+              action="property_action"
+              sequence="10"/>
+
+    <menuitem id="menu_building_action"
+              name="Buildings"
+              parent="menu_property_sub"
+              action="building_action"
+              sequence="20"/>
+
+    <menuitem id="property_history_menu_item"
+              name="History"
+              parent="menu_property_sub"
+              action="property_history_action"
+              sequence="30"/>
+    <menuitem id="menu_properties_list_view"
+              name="Properties OWL"
+              parent="menu_property_sub"
+              action="action_custom_list_view"
+              sequence="40"/>
+
+    <menuitem id="menu_configuration_sub"
+              name="Configuration"
+              parent="menu_real_estate_root"
+              sequence="20"/>
+
+    <menuitem id="menu_owner_action"
+              name="Owners"
+              parent="menu_configuration_sub"
+              action="owner_action"
+              sequence="10"/>
+
+    <menuitem id="menu_tag_action"
+              name="Tags"
+              parent="menu_configuration_sub"
+              action="tag_action"
+              sequence="20"/>
+</odoo>
